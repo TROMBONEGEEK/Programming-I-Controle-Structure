@@ -88,13 +88,14 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.DimGray;
-            BorderStyle = BorderStyle.Fixed3D;
+            BorderStyle = BorderStyle.FixedSingle;
             Controls.Add(class1);
             Controls.Add(listBox1);
             Controls.Add(delete1);
             Controls.Add(textBox1);
+            Margin = new Padding(0);
             Name = "ClassSettingsPage";
-            Size = new Size(1653, 1033);
+            Size = new Size(1650, 1035);
             ResumeLayout(false);
             PerformLayout();
         }

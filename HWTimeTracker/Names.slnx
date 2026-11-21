@@ -1,3 +1,9 @@
 <Solution>
+  <Project Path="../AndroidApp1/AndroidApp1.csproj" Id="ad7a0c53-5856-42d1-8ce0-14303fb4177d">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="../HomeworkTimeTrackerInstaller/HomeworkTimeTrackerInstaller.vdproj" Type="Installer">
+    <Build />
+  </Project>
   <Project Path="Names.csproj" />
 </Solution>

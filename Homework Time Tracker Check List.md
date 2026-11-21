@@ -16,7 +16,7 @@ Checklist:
 
 \* When a class is deleted, all data with it needs to be deleted as well
 
-**\*\*\* Connect 'ClassSettingPage' to 'HomePage' so 'timerLogs' will update**
+<b>~~\*\*\* Connect 'ClassSettingPage' to 'HomePage' so 'timerLogs' will update~~</b>
 
 **\*\*\* Connect 'Timers' to 'Homepage' so 'timerLogs' will update**
 
@@ -32,7 +32,6 @@ Checklist:
 
 \*\* Figure out why "class data" does not update right away
 
-
-
-
+* Add a prefix when you add a class name to class setting and it will be used for the graph.
+* Figure out why the labels are not populating for all classes on the graph.
 

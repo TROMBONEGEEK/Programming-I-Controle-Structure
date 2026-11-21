@@ -21,11 +21,15 @@ namespace Names
     {
         private readonly ClassSettingsPage? classSettingsPage;
         private Timers? timersWindow;
+        private readonly DatabaseHelper databaseHelper;
         public HomePage()
         {
             InitializeComponent();
 
+            databaseHelper = new DatabaseHelper();
+
             CreateTimeDataTable();
+
             LoadLogs();
 
             LoadChart();
@@ -45,7 +49,7 @@ namespace Names
                 {
                     timersWindow = null;
                 };
-
+                //
                 timersWindow.Show();
             }
         }
@@ -54,11 +58,10 @@ namespace Names
         //
         private void CreateTimeDataTable()
         {
-            using var connection = new SqliteConnection("Data Source=TimeData.db");
+            using var connection = new SqliteConnection($"Data Source={databaseHelper.timeDataPath}");
             connection.Open();
-
+            // 
             using var command = connection.CreateCommand();
-
             command.CommandText = @"
         CREATE TABLE IF NOT EXISTS TimeData
         (
@@ -78,19 +81,17 @@ namespace Names
         public void LoadLogs()
         {
             timerLogs.Rows.Clear();
-
-            using var connection = new SqliteConnection("Data Source=TimeData.db");
+            // 
+            using var connection = new SqliteConnection($"Data Source={databaseHelper.timeDataPath}");
             connection.Open();
-
+            //
             using var command = connection.CreateCommand();
-
             command.CommandText = @"
                 SELECT Classname, StartTime, StopTime, Duration, Date
                 FROM TimeData
                 ORDER BY ID DESC";
-
+            //
             using var reader = command.ExecuteReader();
-
             while (reader.Read())
             {
                 string className = reader["ClassName"].ToString();
@@ -103,27 +104,27 @@ namespace Names
                 string stopTime = "";
                 string duration = "";
                 string date = "";
-
+                //
                 if (DateTime.TryParse(startTimeText, out DateTime startDateTime))
                 {
                     startTime = startDateTime.ToString("hh:mm:ss tt");
                 }
-
+                //
                 if (DateTime.TryParse(stopTimeText, out DateTime stopDateTime))
                 {
                     stopTime = stopDateTime.ToString("hh:mm:ss tt");
                 }
-
+                //
                 if (TimeSpan.TryParse(durationText, out TimeSpan timeSpan))
                 {
                     duration = timeSpan.ToString(@"hh\:mm\:ss");
                 }
-
+                //
                 if (DateTime.TryParse(dateText, out DateTime dateTime))
                 {
                     date = dateTime.ToString("MM/dd/yyyy");
                 }
-
+                //
                 timerLogs.Rows.Add(
                     className,
                     startTime,
@@ -138,24 +139,22 @@ namespace Names
         //
         public void LoadChart()
         { 
-            using var connection = new SqliteConnection("Data Source=TimeData.db");
+            using var connection = new SqliteConnection($"Data Source={databaseHelper.timeDataPath}");
             connection.Open();
-
+            //
             using var command = connection.CreateCommand();
-
             command.CommandText = @"
                 SELECT Classname, Duration
                 FROM TimeData";
-
+            //
             var totals = new Dictionary<string, TimeSpan>();
-
+            //
             using var reader = command.ExecuteReader();
-
             while (reader.Read())
             {
                 string className = reader["ClassName"].ToString();
                 string durationText = reader["Duration"].ToString();
-
+                //
                 if (TimeSpan.TryParse(durationText, out TimeSpan duration))
                 {
                     if (totals.ContainsKey(className))
@@ -188,14 +187,19 @@ namespace Names
             {
                 new Axis
                 {
-                    Labels = classNames
+                    Labels = classNames,
+                    LabelsRotation = 35,
+                    MinLimit = null,
+                    MaxLimit = null
                 }
             };
-
+            //
             cartesianChart.YAxes = new[]
             {
                 new Axis
                 {
+                    MinLimit = null,
+                    MaxLimit = null,
                     Labeler = value =>
                     {
                         TimeSpan time = TimeSpan.FromSeconds(value);
@@ -215,10 +219,16 @@ namespace Names
         {
             var paints = new SolidColorPaint[]
             {
-                new(SKColors.Red),
-                new(SKColors.Green),
-                new(SKColors.Blue),
-                new(SKColors.Yellow)
+                new(SKColor.Parse("#8AC6F2")), // light blue
+                new(SKColor.Parse("#70D0F5")), // light cyan
+                new(SKColor.Parse("#6BC9C1")), // light teal
+                new(SKColor.Parse("#91D69A")), // light green
+                new(SKColor.Parse("#D8E85F")), // yellow-green
+                new(SKColor.Parse("#FFF064")), // yellow
+                new(SKColor.Parse("#FFBE73")), // orange
+                new(SKColor.Parse("#FF9478")), // coral
+                new(SKColor.Parse("#C987D4")), // purple
+                new(SKColor.Parse("#AA91D9")), // violet
             };
             return paints[index % paints.Length];
         }

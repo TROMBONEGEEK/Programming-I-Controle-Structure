@@ -23,16 +23,21 @@ namespace Names
         private readonly Dictionary<string, Label> timeLabels = new();
         private readonly Dictionary<string, long> timeDataIds = new();
         private System.Windows.Forms.Timer displayTimer;
+        private readonly HashSet<string> timeLimitReached = new();
+        private TimeSpan timeLimit = TimeSpan.FromHours(0.5); // Set the time limit to 30 minutes
+        private readonly DatabaseHelper databaseHelper;
         public Timers(HomePage homePage)
         {
             InitializeComponent();
+
+            databaseHelper = new DatabaseHelper();
 
             loadLogs = homePage;
 
             LoadClasses();
 
             StartPosition = FormStartPosition.Manual;
-            Rectangle screenArea = Screen.FromControl(this).WorkingArea;
+            Rectangle screenArea = Screen.FromControl(homePage).WorkingArea;
             Width = Math.Min(500, screenArea.Width);
             Height = Math.Min(350, screenArea.Height);
             Location = new Point(
@@ -75,6 +80,37 @@ namespace Names
             {
                 string className = kvp.Key;
                 Stopwatch stopwatch = kvp.Value;
+                // Check if the elapsed time has reached the time limit
+                if (stopwatch.Elapsed >= timeLimit && !timeLimitReached.Contains(className))
+                {
+                    timeLimitReached.Add(className);
+                    stopwatch.Stop();
+
+                    MessageBox.Show("You have reached the time limit for this class.");
+                   
+                    using var connection = new SqliteConnection($"Data Source={databaseHelper.timeDataPath}");
+                    connection.Open();
+
+                    using var command = connection.CreateCommand();
+                    command.CommandText = @"
+                        UPDATE TimeData 
+                        SET StopTime = @StopTime,
+                            Duration = @Duration
+                        WHERE ID = @Id";
+                    command.Parameters.AddWithValue("@StopTime", DateTime.Now);
+                    command.Parameters.AddWithValue("@Duration", stopwatch.Elapsed);
+                    command.Parameters.AddWithValue("@Id", timeDataIds[className]);
+                    command.ExecuteNonQuery();
+
+                    loadLogs.LoadLogs();
+                    loadLogs.LoadChart();
+
+                    stopwatches[className].Reset();
+                    timeLabels[className].Text = $"{className}:\r\n00:00:00";
+                    timeDataIds.Remove(className);
+                    timeLimitReached.Remove(className);
+                }
+                // Update the corresponding label with the elapsed time
                 if (timeLabels.TryGetValue(className, out Label timeLabel))
                 {
                     TimeSpan elapsed = stopwatch.Elapsed;
@@ -94,22 +130,22 @@ namespace Names
             {
                 Panel classPanel = new Panel();
                 classPanel.BackColor = Color.FromArgb(50, 50, 50);
-                classPanel.Padding = new Padding(5);
-                classPanel.Size = new Size(360, 100);
+                classPanel.Margin = new Padding(0, 0, 5, 5);
+                classPanel.Size = new Size(355, 110);
 
                 Stopwatch stopwatch = new Stopwatch();
                 stopwatches[className] = stopwatch;
                 Label timeLabel = new Label
                 {
-                    Text = $"{className}: 00:00:00",
                     AutoSize = false,
-                    Width = 250,
-                    Size = new Size(250, 45),
-                    Location = new Point(5, 5),
+                    Width = 355,
+                    Height = 60,
+                    Location = new Point(0, 0),
                     Font = new Font("Segoe UI", 12F),
                     ForeColor = Color.White,
                     BackColor = Color.Transparent,
-                    Margin = new Padding(0)
+                    Margin = new Padding(0),
+                    Text = $"{className}:\r\n00:00:00"
                 };
                 //
                 //
@@ -118,7 +154,7 @@ namespace Names
                 {
                     Name = "startButton",
                     Size = new Size(75, 30),
-                    Location = new Point(10, 60),
+                    Location = new Point(10, 70),
                     BackColor = Color.FromArgb(0, 255, 0),
                     Text = "Start"
                 };
@@ -129,7 +165,7 @@ namespace Names
                 {
                     stopwatches[className].Start();
 
-                    using var connection = new SqliteConnection("Data Source=TimeData.db");
+                    using var connection = new SqliteConnection($"Data Source={databaseHelper.timeDataPath}");
                     connection.Open();
 
                     using var createTableCommand = connection.CreateCommand();
@@ -172,7 +208,7 @@ namespace Names
                 {
                     Name = "stopbutton",
                     Size = new Size(75, 30),
-                    Location = new Point(95, 60),
+                    Location = new Point(95, 70),
                     BackColor = Color.FromArgb(255, 0, 0),
                     Text = "Stop"
                 };
@@ -181,7 +217,7 @@ namespace Names
                 {
                     stopwatches[className].Stop();
 
-                    using var connection = new SqliteConnection("Data Source=TimeData.db");
+                    using var connection = new SqliteConnection($"Data Source={databaseHelper.timeDataPath}");
                     connection.Open();
 
                     using var command = connection.CreateCommand();
@@ -197,16 +233,21 @@ namespace Names
 
                     loadLogs.LoadLogs();
                     loadLogs.LoadChart();
+
+                    stopwatches[className].Reset();
+                    timeLabels[className].Text = $"{className}:\r\n00:00:00";
+                    timeDataIds.Remove(className);
+                    timeLimitReached.Remove(className);
                 };
                 // Add the timeLabel to the classTimersPanel and store it in the timeLabels dictionary
                 timeLabels[className] = timeLabel;
                 timeLabel.Location = new Point(10, 10);
-
+                // Add the classPanel to the classTimersPanel and add the timeLabel, startButton, and stopButton to the classPanel
                 classTimersPanel.Controls.Add(classPanel);
                 classPanel.Controls.Add(timeLabel);
-
+                // Add the startButton and stopButton to the classPanel
                 classPanel.Controls.Add(startButton);
-
+                // Add the stopButton to the classPanel
                 classPanel.Controls.Add(stopButton);
             }
         }
@@ -215,7 +256,7 @@ namespace Names
         //
         private void LoadClasses()
         {
-            using var connection = new SqliteConnection("Data Source=Classes.db");
+            using var connection = new SqliteConnection($"Data Source={databaseHelper.classesPath}");
             connection.Open();
 
             using var command = connection.CreateCommand();

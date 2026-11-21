@@ -12,12 +12,16 @@ namespace Names
 {
     public partial class ClassSettingsPage : UserControl
     {
+        private readonly DatabaseHelper databaseHelper;
+
         private readonly HomePage loadLogs;
         public ClassSettingsPage(HomePage homePage)
         {
             InitializeComponent();
 
-            using var connection = new SqliteConnection("Data Source=Classes.db");
+            databaseHelper = new DatabaseHelper();
+
+            using var connection = new SqliteConnection($"Data Source={databaseHelper.classesPath}");
             connection.Open();
 
             using var createTableCommand = connection.CreateCommand();
@@ -51,7 +55,7 @@ namespace Names
         {
             if (!string.IsNullOrWhiteSpace(textBox1.Text) && !listBox1.Items.Contains(textBox1.Text))
             {
-                using var connection = new SqliteConnection("Data Source=Classes.db");
+                using var connection = new SqliteConnection($"Data Source={databaseHelper.classesPath}");
                 connection.Open();
 
                 using var command = connection.CreateCommand();
@@ -95,10 +99,10 @@ namespace Names
                     // Delete the data associated with the class from TimeData.db
                     string className = listBox1.SelectedItem.ToString();
 
-                    using var dataconnection = new SqliteConnection("Data Source=Classes.db");
+                    using var dataconnection = new SqliteConnection($"Data Source={databaseHelper.classesPath}");
                     dataconnection.Open();
 
-                    using var dataConnection = new SqliteConnection($"Data Source=TimeData.db");
+                    using var dataConnection = new SqliteConnection($"Data Source={databaseHelper.timeDataPath}");
                     dataConnection.Open();
 
                     using var deleteDataCommand = dataConnection.CreateCommand();
@@ -108,7 +112,7 @@ namespace Names
 
                     // Delete the class from Classes.db
 
-                    using var connection = new SqliteConnection("Data Source=Classes.db");
+                    using var connection = new SqliteConnection($"Data Source={databaseHelper.classesPath}");
                     connection.Open();
 
                     using var command = connection.CreateCommand();

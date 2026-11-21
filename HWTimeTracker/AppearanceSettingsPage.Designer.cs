@@ -36,8 +36,9 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ControlDarkDark;
             BorderStyle = BorderStyle.FixedSingle;
+            Margin = new Padding(0);
             Name = "AppearanceSettingsPage";
-            Size = new Size(584, 289);
+            Size = new Size(1650, 1035);
             ResumeLayout(false);
         }
 

@@ -41,7 +41,7 @@ namespace Names
             // 
             Close.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Close.BackColor = Color.Red;
-            Close.Location = new Point(440, 10);
+            Close.Location = new Point(460, 10);
             Close.Name = "Close";
             Close.Size = new Size(50, 35);
             Close.TabIndex = 0;
@@ -55,7 +55,7 @@ namespace Names
             Minamize.BackColor = Color.LightSlateGray;
             Minamize.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             Minamize.ForeColor = SystemColors.Desktop;
-            Minamize.Location = new Point(385, 10);
+            Minamize.Location = new Point(405, 10);
             Minamize.Name = "Minamize";
             Minamize.Size = new Size(50, 35);
             Minamize.TabIndex = 1;
@@ -65,12 +65,13 @@ namespace Names
             // 
             // classTimersPanel
             // 
-            classTimersPanel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            classTimersPanel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             classTimersPanel.AutoScroll = true;
             classTimersPanel.FlowDirection = FlowDirection.TopDown;
             classTimersPanel.Location = new Point(0, 0);
+            classTimersPanel.Margin = new Padding(0);
             classTimersPanel.Name = "classTimersPanel";
-            classTimersPanel.Size = new Size(385, 350);
+            classTimersPanel.Size = new Size(405, 350);
             classTimersPanel.TabIndex = 2;
             classTimersPanel.WrapContents = false;
             // 
@@ -79,7 +80,7 @@ namespace Names
             AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.MenuText;
-            ClientSize = new Size(500, 350);
+            ClientSize = new Size(520, 350);
             Controls.Add(classTimersPanel);
             Controls.Add(Minamize);
             Controls.Add(Close);

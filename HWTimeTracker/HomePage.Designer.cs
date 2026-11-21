@@ -42,19 +42,22 @@
             DurationColumn = new DataGridViewTextBoxColumn();
             DateColumn = new DataGridViewTextBoxColumn();
             cartesianChart = new LiveChartsCore.SkiaSharpView.WinForms.CartesianChart();
+            tableLayoutPanel1 = new TableLayoutPanel();
             ((System.ComponentModel.ISupportInitialize)timerLogs).BeginInit();
+            tableLayoutPanel1.SuspendLayout();
             SuspendLayout();
             // 
             // Timers
             // 
+            Timers.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             Timers.BackColor = Color.DarkOrange;
             Timers.FlatStyle = FlatStyle.Popup;
             Timers.Font = new Font("Franklin Gothic Medium Cond", 15F, FontStyle.Bold);
             Timers.ForeColor = SystemColors.ControlText;
-            Timers.Location = new Point(9, 8);
-            Timers.Margin = new Padding(3, 2, 3, 2);
+            Timers.Location = new Point(1520, 965);
+            Timers.Margin = new Padding(10);
             Timers.Name = "Timers";
-            Timers.Size = new Size(88, 41);
+            Timers.Size = new Size(120, 60);
             Timers.TabIndex = 5;
             Timers.Text = "Timers";
             Timers.UseVisualStyleBackColor = false;
@@ -64,7 +67,7 @@
             // 
             timerLogs.AllowUserToAddRows = false;
             timerLogs.AllowUserToDeleteRows = false;
-            timerLogs.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            timerLogs.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             timerLogs.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             timerLogs.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Sunken;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
@@ -78,13 +81,13 @@
             timerLogs.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             timerLogs.Columns.AddRange(new DataGridViewColumn[] { ClassnameColumn, StartTimeColumn, StopTimeColumn, DurationColumn, DateColumn });
             timerLogs.GridColor = SystemColors.Window;
-            timerLogs.Location = new Point(654, 8);
-            timerLogs.Margin = new Padding(3, 2, 3, 2);
+            timerLogs.Location = new Point(739, 10);
+            timerLogs.Margin = new Padding(0, 10, 10, 10);
             timerLogs.Name = "timerLogs";
             timerLogs.ReadOnly = true;
             timerLogs.RowHeadersWidth = 51;
             timerLogs.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            timerLogs.Size = new Size(788, 300);
+            timerLogs.Size = new Size(901, 497);
             timerLogs.TabIndex = 6;
             // 
             // ClassnameColumn
@@ -124,6 +127,9 @@
             // 
             // cartesianChart
             // 
+            cartesianChart.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            cartesianChart.AutoSize = true;
+            cartesianChart.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             cartesianChart.AutoUpdateEnabled = true;
             cartesianChart.BackColor = Color.Silver;
             cartesianChart.BorderStyle = BorderStyle.Fixed3D;
@@ -142,11 +148,11 @@
             skDefaultLegend1.X = 0F;
             skDefaultLegend1.Y = 0F;
             cartesianChart.Legend = skDefaultLegend1;
-            cartesianChart.Location = new Point(10, 60);
-            cartesianChart.Margin = new Padding(3, 2, 3, 2);
+            cartesianChart.Location = new Point(10, 10);
+            cartesianChart.Margin = new Padding(10, 10, 0, 10);
             cartesianChart.MatchAxesScreenDataRatio = false;
             cartesianChart.Name = "cartesianChart";
-            cartesianChart.Size = new Size(800, 248);
+            cartesianChart.Size = new Size(719, 497);
             cartesianChart.TabIndex = 7;
             skDefaultTooltip1.AnimationsSpeed = TimeSpan.Parse("00:00:00.1500000");
             skDefaultTooltip1.Content = null;
@@ -166,20 +172,38 @@
             cartesianChart.TooltipFindingStrategy = LiveChartsCore.Measure.TooltipFindingStrategy.Automatic;
             cartesianChart.UpdaterThrottler = TimeSpan.Parse("00:00:00.0500000");
             // 
+            // tableLayoutPanel1
+            // 
+            tableLayoutPanel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            tableLayoutPanel1.ColumnCount = 3;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 44.24F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 0.61F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 55.15F));
+            tableLayoutPanel1.Controls.Add(Timers, 2, 1);
+            tableLayoutPanel1.Controls.Add(cartesianChart, 0, 0);
+            tableLayoutPanel1.Controls.Add(timerLogs, 2, 0);
+            tableLayoutPanel1.Location = new Point(0, 0);
+            tableLayoutPanel1.Margin = new Padding(0);
+            tableLayoutPanel1.Name = "tableLayoutPanel1";
+            tableLayoutPanel1.RowCount = 2;
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel1.Size = new Size(1650, 1035);
+            tableLayoutPanel1.TabIndex = 8;
+            // 
             // HomePage
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ControlDarkDark;
             BorderStyle = BorderStyle.FixedSingle;
-            Controls.Add(cartesianChart);
-            Controls.Add(timerLogs);
-            Controls.Add(Timers);
-            Margin = new Padding(3, 2, 3, 2);
+            Controls.Add(tableLayoutPanel1);
             Name = "HomePage";
-            Size = new Size(1444, 773);
+            Size = new Size(1650, 1035);
             Load += HomePage_Load;
             ((System.ComponentModel.ISupportInitialize)timerLogs).EndInit();
+            tableLayoutPanel1.ResumeLayout(false);
+            tableLayoutPanel1.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -193,5 +217,6 @@
         private DataGridViewTextBoxColumn StopTimeColumn;
         private DataGridViewTextBoxColumn DurationColumn;
         private DataGridViewTextBoxColumn DateColumn;
+        private TableLayoutPanel tableLayoutPanel1;
     }
 }

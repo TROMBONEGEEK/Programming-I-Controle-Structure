@@ -12,15 +12,20 @@ namespace Names
 {
     public partial class ClassSettingsPage : UserControl
     {
+        // Fields
         private readonly DatabaseHelper databaseHelper;
-
         private readonly HomePage loadLogs;
+
+
+        // Constructor
         public ClassSettingsPage(HomePage homePage)
         {
             InitializeComponent();
 
             databaseHelper = new DatabaseHelper();
 
+
+            // Create the Classes table if it doesn't exist
             using var connection = new SqliteConnection($"Data Source={databaseHelper.classesPath}");
             connection.Open();
 
@@ -37,10 +42,15 @@ namespace Names
                 listBox1.Items.Add(reader["Name"].ToString());
             }
             connection.Close();
+
+
             // Store the reference to the HomePage instance
             loadLogs = homePage;
         }
 
+
+
+        // ListBox Event
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
 
@@ -48,9 +58,7 @@ namespace Names
         
 
 
-        //
-        // When textbox has text and user presses enter, add to database and listbox.
-        //
+        // Add Class
         private void btnAdd_Click(object sender, EventArgs e)
         {
             if (!string.IsNullOrWhiteSpace(textBox1.Text) && !listBox1.Items.Contains(textBox1.Text))
@@ -72,6 +80,9 @@ namespace Names
             }
         }
 
+
+
+        // Add Class on Enter Key Press
         private void textBox1_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
@@ -82,18 +93,18 @@ namespace Names
         }
 
 
-        //
-        // 
-        //
+
+        // Delete Class
         private void delete1_Click(object sender, EventArgs e)
         {
-
+            // Check if an item is selected in the listbox
             if (listBox1.SelectedItem == null)
             {
                 MessageBox.Show("Please select a class to delete.");
             }
             else
             {
+                // Confirm deletion with the user
                 if (MessageBox.Show("Are you sure you want to delete this class?","Confirm Delete", MessageBoxButtons.YesNo) == DialogResult.Yes)
                 {
                     // Delete the data associated with the class from TimeData.db
@@ -110,8 +121,8 @@ namespace Names
                     deleteDataCommand.Parameters.AddWithValue("@Name", className);
                     deleteDataCommand.ExecuteNonQuery();
 
-                    // Delete the class from Classes.db
 
+                    // Delete the class from Classes.db
                     using var connection = new SqliteConnection($"Data Source={databaseHelper.classesPath}");
                     connection.Open();
 
@@ -120,8 +131,12 @@ namespace Names
                     command.Parameters.AddWithValue("@name", className);
                     command.ExecuteNonQuery();
 
+
+                    // Remove the class from the listbox
                     listBox1.Items.Remove(className);
 
+
+                    // Refresh the logs and chart in HomePage
                     loadLogs.LoadLogs();
                     loadLogs.LoadChart();
                 }

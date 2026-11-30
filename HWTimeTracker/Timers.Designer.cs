@@ -35,15 +35,18 @@ namespace Names
             Close = new Button();
             Minamize = new Button();
             classTimersPanel = new FlowLayoutPanel();
+            tableLayoutPanel1 = new TableLayoutPanel();
+            tableLayoutPanel1.SuspendLayout();
             SuspendLayout();
             // 
             // Close
             // 
-            Close.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            Close.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             Close.BackColor = Color.Red;
-            Close.Location = new Point(460, 10);
+            Close.Location = new Point(464, 5);
+            Close.Margin = new Padding(5);
             Close.Name = "Close";
-            Close.Size = new Size(50, 35);
+            Close.Size = new Size(51, 34);
             Close.TabIndex = 0;
             Close.Text = "X";
             Close.UseVisualStyleBackColor = false;
@@ -51,13 +54,14 @@ namespace Names
             // 
             // Minamize
             // 
-            Minamize.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            Minamize.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             Minamize.BackColor = Color.LightSlateGray;
             Minamize.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             Minamize.ForeColor = SystemColors.Desktop;
-            Minamize.Location = new Point(405, 10);
+            Minamize.Location = new Point(405, 5);
+            Minamize.Margin = new Padding(5);
             Minamize.Name = "Minamize";
-            Minamize.Size = new Size(50, 35);
+            Minamize.Size = new Size(49, 34);
             Minamize.TabIndex = 1;
             Minamize.Text = "-";
             Minamize.UseVisualStyleBackColor = false;
@@ -67,13 +71,37 @@ namespace Names
             // 
             classTimersPanel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             classTimersPanel.AutoScroll = true;
+            classTimersPanel.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            classTimersPanel.BackColor = SystemColors.ScrollBar;
             classTimersPanel.FlowDirection = FlowDirection.TopDown;
             classTimersPanel.Location = new Point(0, 0);
             classTimersPanel.Margin = new Padding(0);
             classTimersPanel.Name = "classTimersPanel";
-            classTimersPanel.Size = new Size(405, 350);
+            tableLayoutPanel1.SetRowSpan(classTimersPanel, 2);
+            classTimersPanel.Size = new Size(400, 350);
             classTimersPanel.TabIndex = 2;
             classTimersPanel.WrapContents = false;
+            // 
+            // tableLayoutPanel1
+            // 
+            tableLayoutPanel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            tableLayoutPanel1.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            tableLayoutPanel1.ColumnCount = 3;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 76.92377F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 11.5381155F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 11.5381155F));
+            tableLayoutPanel1.Controls.Add(classTimersPanel, 0, 0);
+            tableLayoutPanel1.Controls.Add(Close, 2, 0);
+            tableLayoutPanel1.Controls.Add(Minamize, 1, 0);
+            tableLayoutPanel1.Location = new Point(0, 0);
+            tableLayoutPanel1.Margin = new Padding(0);
+            tableLayoutPanel1.Name = "tableLayoutPanel1";
+            tableLayoutPanel1.RowCount = 2;
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 12.857F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 87.143F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            tableLayoutPanel1.Size = new Size(520, 350);
+            tableLayoutPanel1.TabIndex = 3;
             // 
             // Timers
             // 
@@ -81,9 +109,7 @@ namespace Names
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.MenuText;
             ClientSize = new Size(520, 350);
-            Controls.Add(classTimersPanel);
-            Controls.Add(Minamize);
-            Controls.Add(Close);
+            Controls.Add(tableLayoutPanel1);
             Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             FormBorderStyle = FormBorderStyle.None;
             Icon = (Icon)resources.GetObject("$this.Icon");
@@ -92,6 +118,7 @@ namespace Names
             Text = "Timers";
             TopMost = true;
             Activated += Timers_Activated;
+            tableLayoutPanel1.ResumeLayout(false);
             ResumeLayout(false);
             //
             //
@@ -102,5 +129,6 @@ namespace Names
         private Button Close;
         private Button Minamize;
         private FlowLayoutPanel classTimersPanel;
+        private TableLayoutPanel tableLayoutPanel1;
     }
 }

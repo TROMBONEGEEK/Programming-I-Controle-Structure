@@ -18,11 +18,15 @@ namespace Names
 #endif
         "Database");
 
+
+        // Constructor
         public DatabaseHelper()
         {
             Directory.CreateDirectory(databaseFolder);
         }
 
+
+        // Properties
         public string timeDataPath => Path.Combine(databaseFolder, "TimeData.db");
         public string classesPath => Path.Combine(databaseFolder, "Classes.db");
     }

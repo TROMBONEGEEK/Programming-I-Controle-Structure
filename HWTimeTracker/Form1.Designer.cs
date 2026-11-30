@@ -136,7 +136,7 @@
             Controls.Add(navigationPanel);
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "Form1";
-            Text = "Homework Time Tracker";
+            Text = "Homework Time Tracker     Version: 1.1.6";
             WindowState = FormWindowState.Maximized;
             navigationPanel.ResumeLayout(false);
             tableLayoutPanel1.ResumeLayout(false);

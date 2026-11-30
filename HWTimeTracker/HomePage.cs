@@ -19,9 +19,13 @@ namespace Names
 {
     public partial class HomePage : UserControl
     {
+        // Fields
         private readonly ClassSettingsPage? classSettingsPage;
         private Timers? timersWindow;
         private readonly DatabaseHelper databaseHelper;
+
+
+        // Constructor
         public HomePage()
         {
             InitializeComponent();
@@ -29,68 +33,69 @@ namespace Names
             databaseHelper = new DatabaseHelper();
 
             CreateTimeDataTable();
-
             LoadLogs();
-
             LoadChart();
         }
-        //
-        //
-        //
+
+
+
+        // Timers Button Click Event
         private void Timers_Click(object sender, EventArgs e)
         {
             if (timersWindow == null)
-            // In this case, timersWindow = nothing, so we can open a Timers form.
+            // TimersWindow = null, so a new Timers window can be opened.
             {
-                // Opens a Timers form.
+                // Opens a new Timers window.
                 timersWindow = new Timers(this);
-                // When the Timers form is closed, set timersWindow to null so that we can open a new Timers form.
+                // When the Timers window is closed, set timersWindow to null.
                 timersWindow.FormClosed += (s, args) =>
                 {
                     timersWindow = null;
                 };
-                //
+                // Shows the Timers window.
                 timersWindow.Show();
             }
         }
-        //
-        //
-        //
+
+
+
+        // Create Time Data Table
         private void CreateTimeDataTable()
         {
             using var connection = new SqliteConnection($"Data Source={databaseHelper.timeDataPath}");
             connection.Open();
-            // 
+
             using var command = connection.CreateCommand();
             command.CommandText = @"
-        CREATE TABLE IF NOT EXISTS TimeData
-        (
-            ID INTEGER PRIMARY KEY AUTOINCREMENT,
-            ClassName TEXT,
-            StartTime TEXT,
-            StopTime TEXT,
-            Duration TEXT,
-            Date TEXT
-        )";
+                CREATE TABLE IF NOT EXISTS TimeData
+                (
+                    ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                    ClassName TEXT,
+                    StartTime TEXT,
+                    StopTime TEXT,
+                    Duration TEXT,
+                    Date TEXT
+                )";
 
             command.ExecuteNonQuery();
         }
-        //
-        //
-        //
+
+
+
+        // Load Timer Logs
         public void LoadLogs()
         {
             timerLogs.Rows.Clear();
-            // 
+            
             using var connection = new SqliteConnection($"Data Source={databaseHelper.timeDataPath}");
             connection.Open();
-            //
+            
             using var command = connection.CreateCommand();
             command.CommandText = @"
                 SELECT Classname, StartTime, StopTime, Duration, Date
                 FROM TimeData
                 ORDER BY ID DESC";
-            //
+            
             using var reader = command.ExecuteReader();
             while (reader.Read())
             {
@@ -104,27 +109,27 @@ namespace Names
                 string stopTime = "";
                 string duration = "";
                 string date = "";
-                //
+                
                 if (DateTime.TryParse(startTimeText, out DateTime startDateTime))
                 {
                     startTime = startDateTime.ToString("hh:mm:ss tt");
                 }
-                //
+                
                 if (DateTime.TryParse(stopTimeText, out DateTime stopDateTime))
                 {
                     stopTime = stopDateTime.ToString("hh:mm:ss tt");
                 }
-                //
+                
                 if (TimeSpan.TryParse(durationText, out TimeSpan timeSpan))
                 {
                     duration = timeSpan.ToString(@"hh\:mm\:ss");
-                }
-                //
+                }               
+
                 if (DateTime.TryParse(dateText, out DateTime dateTime))
                 {
                     date = dateTime.ToString("MM/dd/yyyy");
                 }
-                //
+                
                 timerLogs.Rows.Add(
                     className,
                     startTime,
@@ -134,27 +139,28 @@ namespace Names
                 );
             }
         }
-        //
-        //
-        //
+
+
+
+        // Load Chart Data
         public void LoadChart()
         { 
             using var connection = new SqliteConnection($"Data Source={databaseHelper.timeDataPath}");
             connection.Open();
-            //
+            
             using var command = connection.CreateCommand();
             command.CommandText = @"
                 SELECT Classname, Duration
                 FROM TimeData";
-            //
+            
             var totals = new Dictionary<string, TimeSpan>();
-            //
+            
             using var reader = command.ExecuteReader();
             while (reader.Read())
             {
                 string className = reader["ClassName"].ToString();
                 string durationText = reader["Duration"].ToString();
-                //
+                
                 if (TimeSpan.TryParse(durationText, out TimeSpan duration))
                 {
                     if (totals.ContainsKey(className))
@@ -167,20 +173,20 @@ namespace Names
                     }
                 }
             }
-            //
+
             var values = new List<double>();
             foreach (var total in totals.Values)
             {
                 values.Add(total.TotalSeconds);
             }
-            //
+            
             var classNames = totals.Keys.ToArray();
-            //
+            
             var columnSeries = new ColumnSeries<double>
             {
                 Values = values
             };
-            //
+            
             columnSeries.PointMeasured += OnPointMeasured;
             cartesianChart.Series = [columnSeries];
             cartesianChart.XAxes = new[]
@@ -193,7 +199,7 @@ namespace Names
                     MaxLimit = null
                 }
             };
-            //
+            
             cartesianChart.YAxes = new[]
             {
                 new Axis
@@ -208,13 +214,16 @@ namespace Names
                 }
             };
         }
-        //
+
+
+
+        // Chart Color Customization
         private void OnPointMeasured(ChartPoint point)
         {
             if (point.Context.Visual is null) return;
             point.Context.Visual.Fill = GetPaint(point.Index);
         }
-        //
+        
         private SolidColorPaint GetPaint(int index)
         {
             var paints = new SolidColorPaint[]
@@ -232,8 +241,9 @@ namespace Names
             };
             return paints[index % paints.Length];
         }
-        //
-        //
+
+
+
         //
         private void HomePage_Load(object sender, EventArgs e)
         {

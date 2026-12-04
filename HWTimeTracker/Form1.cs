@@ -38,6 +38,8 @@ namespace Names
         public Form1()
         {
             InitializeComponent();
+            Version? version = typeof(Form1).Assembly.GetName().Version;
+            Text = $"Homework Time Tracker     Version: {version?.ToString(3) ?? "Unknown"}";
             home ??= new HomePage();
             ShowPage(home);
         }

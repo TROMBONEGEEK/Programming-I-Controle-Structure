@@ -320,7 +320,7 @@ namespace Names
                     using var idCommand = connection.CreateCommand();
                     idCommand.CommandText = "SELECT last_insert_rowid()";
 
-                    long id = (long)idCommand.ExecuteScalar();
+                    long id = (long)idCommand?.ExecuteScalar()!;
                     timeDataIds[className] = id;
 
                     loadLogs.LoadLogs();

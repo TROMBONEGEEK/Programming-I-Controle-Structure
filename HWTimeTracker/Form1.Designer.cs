@@ -45,7 +45,7 @@
             navigationPanel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             navigationPanel.BackColor = Color.DarkGray;
             navigationPanel.Controls.Add(tableLayoutPanel1);
-            navigationPanel.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            navigationPanel.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             navigationPanel.Location = new Point(0, 0);
             navigationPanel.Margin = new Padding(0);
             navigationPanel.Name = "navigationPanel";
@@ -77,7 +77,7 @@
             // 
             homeButton.BackColor = Color.DarkOrange;
             homeButton.FlatStyle = FlatStyle.Popup;
-            homeButton.Font = new Font("Franklin Gothic Medium Cond", 10F, FontStyle.Bold);
+            homeButton.Font = new Font("Franklin Gothic Medium Cond", 12F, FontStyle.Bold);
             homeButton.Location = new Point(10, 10);
             homeButton.Margin = new Padding(10);
             homeButton.Name = "homeButton";
@@ -91,7 +91,7 @@
             // 
             classesButton.BackColor = Color.DarkOrange;
             classesButton.FlatStyle = FlatStyle.Popup;
-            classesButton.Font = new Font("Franklin Gothic Medium Cond", 10F, FontStyle.Bold);
+            classesButton.Font = new Font("Franklin Gothic Medium Cond", 12F, FontStyle.Bold);
             classesButton.Location = new Point(10, 70);
             classesButton.Margin = new Padding(10);
             classesButton.Name = "classesButton";
@@ -105,7 +105,7 @@
             // 
             appearanceButton.BackColor = Color.DarkOrange;
             appearanceButton.FlatStyle = FlatStyle.Popup;
-            appearanceButton.Font = new Font("Franklin Gothic Medium Cond", 10F, FontStyle.Bold);
+            appearanceButton.Font = new Font("Franklin Gothic Medium Cond", 12F, FontStyle.Bold);
             appearanceButton.Location = new Point(10, 130);
             appearanceButton.Margin = new Padding(10);
             appearanceButton.Name = "appearanceButton";
@@ -136,7 +136,7 @@
             Controls.Add(navigationPanel);
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "Form1";
-            Text = "Homework Time Tracker     Version: 1.1.6";
+            Text = "Homework Time Tracker     Version: 1.1.7";
             WindowState = FormWindowState.Maximized;
             navigationPanel.ResumeLayout(false);
             tableLayoutPanel1.ResumeLayout(false);
